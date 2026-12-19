@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ONLINE PONG</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <header>
+            <div class="logo">PONG<span>ONLINE</span></div>
+            <div class="online-status">
+                <span class="status-dot"></span>
+                MULTIPLAYER
+            </div>
+        </header>
+
+        <!-- LOBBY -->
+
+        <section id="lobby" class="panel">
+
+            <div class="hero">
+                <div class="eyebrow">THE CLASSIC ARCADE GAME</div>
+
+                <h1>CHALLENGE<br>YOUR FRIEND.</h1>
+
+                <p>
+                    Create a private room or join your friend's game.
+                    First to 10 points wins.
+                </p>
+            </div>
+
+            <label for="playerName">YOUR PLAYER NAME</label>
+
+            <input
+                id="playerName"
+                type="text"
+                maxlength="16"
+                placeholder="Enter your name"
+                value="Player"
+            >
+
+            <button id="createBtn" class="primary">
+                CREATE A ROOM
+            </button>
+
+            <div class="separator">
+                <span>OR JOIN A ROOM</span>
+            </div>
+
+            <input
+                id="roomInput"
+                type="text"
+                maxlength="6"
+                placeholder="ENTER ROOM CODE"
+            >
+
+            <button id="joinBtn" class="secondary">
+                JOIN ROOM
+            </button>
+
+            <p id="lobbyMessage" class="message"></p>
+
+        </section>
+
+        <!-- GAME -->
+
+        <section id="game" class="panel hidden">
+
+            <div class="game-top">
+
+                <div>
+                    <div class="eyebrow">PRIVATE MATCH</div>
+                    <h2>ROOM <span id="roomDisplay">------</span></h2>
+                </div>
+
+                <button id="copyBtn" class="small-button">
+                    COPY INVITE
+                </button>
+
+            </div>
+
+            <div class="players">
+
+                <div class="player-card">
+                    <span class="player-label">PLAYER 1</span>
+                    <strong id="playerOne">Waiting...</strong>
+                    <span id="readyOne" class="ready-label">NOT READY</span>
+                </div>
+
+                <div class="vs">VS</div>
+
+                <div class="player-card">
+                    <span class="player-label">PLAYER 2</span>
+                    <strong id="playerTwo">Waiting...</strong>
+                    <span id="readyTwo" class="ready-label">NOT READY</span>
+                </div>
+
+            </div>
+
+            <div id="waitingArea" class="waiting-area">
+
+                <h2>WAITING FOR OPPONENT</h2>
+
+                <p>
+                    Share your room code with a friend.
+                </p>
+
+                <div class="room-code" id="bigRoomCode">------</div>
+
+                <p>Both players must press READY.</p>
+
+            </div>
+
+            <button id="readyBtn" class="primary">
+                I'M READY
+            </button>
+
+            <div id="gameArea" class="hidden">
+
+                <div class="scoreboard">
+                    <div>
+                        <span id="scoreNameOne">PLAYER 1</span>
+                        <strong id="scoreOne">0</strong>
+                    </div>
+
+                    <div class="score-divider">:</div>
+
+                    <div>
+                        <span id="scoreNameTwo">PLAYER 2</span>
+                        <strong id="scoreTwo">0</strong>
+                    </div>
+                </div>
+
+                <canvas
+                    id="gameCanvas"
+                    width="800"
+                    height="500"
+                ></canvas>
+
+                <div id="gameMessage" class="game-message">
+                    GET READY!
+                </div>
+
+                <div class="controls">
+                    <div>
+                        <strong>PLAYER 1</strong>
+                        <span>W / S</span>
+                    </div>
+
+                    <div>
+                        <strong>PLAYER 2</strong>
+                        <span>↑ / ↓</span>
+                    </div>
+                </div>
+
+                <div class="mobile-controls">
+                    <div>
+                        <button id="p1Up">▲</button>
+                        <button id="p1Down">▼</button>
+                    </div>
+
+                    <div>
+                        <button id="p2Up">▲</button>
+                        <button id="p2Down">▼</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <p id="connectionMessage" class="message"></p>
+
+            <button id="leaveBtn" class="leave-button">
+                LEAVE ROOM
+            </button>
+
+        </section>
+
+        <footer>
+            MADE WITH PYTHON & JAVASCRIPT
+        </footer>
+
+    </main>
+
+    <script src="/static/game.js"></script>
+
+</body>
+
+
+<footer class="site-footer">
+    Made with ❤️ and chatGPT by Jyotishka Das
+</footer>
+
+</html>
